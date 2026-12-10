@@ -28,6 +28,9 @@ type Args = {
   where: Where
 }
 
+const unaccentIlike = (column: GenericColumn | SQL, pattern: unknown): SQL =>
+  sql`unaccent(${column}) ILIKE unaccent(${pattern})`
+
 export async function parseParams({
   adapter,
   fields,
@@ -165,9 +168,13 @@ export async function parseParams({
                   operator = 'equals'
                 }
 
+                const ignoreAccents =
+                  adapter.unaccent && (field.type === 'text' || field.type === 'textarea')
+
                 if (operator === 'like') {
+                  const match = ignoreAccents ? unaccentIlike : ilike
                   constraints.push(
-                    and(...val.split(' ').map((word) => ilike(table[columnName], `%${word}%`))),
+                    and(...val.split(' ').map((word) => match(table[columnName], `%${word}%`))),
                   )
                   break
                 }
@@ -220,6 +227,11 @@ export async function parseParams({
 
                 if (operator === 'not_equals' && queryValue === null) {
                   constraints.push(isNotNull(rawColumn || table[columnName]))
+                  break
+                }
+
+                if (queryOperator === 'contains' && ignoreAccents) {
+                  constraints.push(unaccentIlike(rawColumn || table[columnName], queryValue))
                   break
                 }
 

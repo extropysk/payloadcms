@@ -66,6 +66,7 @@ export function postgresAdapter(args: Args): PostgresAdapterResult {
       sessions: {},
       tableNameMap: new Map<string, string>(),
       tables: {},
+      unaccent: args.unaccent ?? false,
       versionsSuffix: args.versionsSuffix || '_v',
 
       // DatabaseAdapter
