@@ -32,6 +32,12 @@ export type Args = {
   push?: boolean
   relationshipsSuffix?: string
   schemaName?: string
+  /**
+   * Ignore accents when querying `text` and `textarea` fields with `like` or `contains`.
+   * Requires the `unaccent` Postgres extension.
+   * @default false
+   */
+  unaccent?: boolean
   versionsSuffix?: string
 }
 
@@ -96,6 +102,7 @@ export type PostgresAdapter = BaseDatabaseAdapter & {
   }
   tableNameMap: Map<string, string>
   tables: Record<string, GenericTable | PgTableWithColumns<any>>
+  unaccent: boolean
   versionsSuffix?: string
 }
 
