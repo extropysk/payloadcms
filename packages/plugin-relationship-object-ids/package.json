@@ -23,7 +23,7 @@
   "author": "dev@payloadcms.com",
   "license": "MIT",
   "peerDependencies": {
-    "payload": "workspace:@extropysk/payloadcms@*",
+    "payload": "^2.0.0",
     "mongoose": "^8.0.0"
   },
   "files": [

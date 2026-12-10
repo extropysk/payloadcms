@@ -1,14 +1,14 @@
 {
-  "name": "@payloadcms/db-postgres",
-  "version": "0.8.10",
-  "description": "The officially supported Postgres database adapter for Payload",
+  "name": "@extropysk/payload-db-postgres",
+  "version": "2.33.0",
+  "description": "Community-maintained fork of the Payload 2.x Postgres database adapter",
   "repository": {
     "type": "git",
-    "url": "https://github.com/payloadcms/payload.git",
+    "url": "git+https://github.com/extropysk/payloadcms.git",
     "directory": "packages/db-postgres"
   },
   "license": "MIT",
-  "homepage": "https://payloadcms.com",
+  "homepage": "https://github.com/extropysk/payloadcms/tree/2.x",
   "author": {
     "email": "info@payloadcms.com",
     "name": "Payload",
@@ -20,7 +20,7 @@
     "build": "pnpm build:swc && pnpm build:types",
     "build:swc": "swc ./src -d ./dist --config-file .swcrc",
     "build:types": "tsc --emitDeclarationOnly --outDir dist",
-    "clean": "rimraf {dist,*.tsbuildinfo}",
+    "clean": "rimraf --glob dist \"*.tsbuildinfo\"",
     "prepublishOnly": "pnpm clean && pnpm build"
   },
   "dependencies": {
@@ -50,5 +50,8 @@
   "files": [
     "dist",
     "mock.js"
-  ]
+  ],
+  "bugs": {
+    "url": "https://github.com/extropysk/payloadcms/issues"
+  }
 }
