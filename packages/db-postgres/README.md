@@ -4,7 +4,7 @@
 >
 > ```json
 > "dependencies": {
->   "@payloadcms/db-postgres": "npm:@extropysk/payload-db-postgres@^2.33.1"
+>   "@payloadcms/db-postgres": "npm:@extropysk/payload-db-postgres@^2.33.0"
 > }
 > ```
 >
@@ -33,12 +33,10 @@ export default buildConfig({
   db: postgresAdapter({
     pool: {
       connectionString: process.env.DATABASE_URI,
-    }
+    },
   }),
   // ...rest of config
 })
-
 ```
 
 More detailed usage can be found in the [Payload Docs](https://payloadcms.com/docs/configuration/overview).
-
