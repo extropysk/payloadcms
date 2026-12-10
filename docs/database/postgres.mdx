@@ -46,7 +46,7 @@ export default buildConfig({
 | `schemaName`   | A string for the postgres schema to use, defaults to 'public'.                                                                                                                   |
 | `localesSuffix`       | A string appended to the end of table names for storing localized fields. Default is '_locales'.                                                                                                      |
 | `relationshipsSuffix` | A string appended to the end of table names for storing relationships. Default is '_rels'.                                                                                                            |
-| `unaccent`            | Set to `true` to ignore accents when querying `text` and `textarea` fields with `like` or `contains`. Requires the [`unaccent`](https://www.postgresql.org/docs/current/unaccent.html) Postgres extension. Default is `false`. |
+| `unaccent`            | Set to `true` to ignore accents when querying `text` and `textarea` fields with `like` or `contains`. Creates the [`unaccent`](https://www.postgresql.org/docs/current/unaccent.html) Postgres extension on startup if it is missing, which requires the `CREATE` privilege on the database. Default is `false`. |
 | `versionsSuffix`      | A string appended to the end of table names for storing versions. Defaults to '_v'.                                                                                                                   |
 
 

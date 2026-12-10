@@ -46,6 +46,16 @@ const connectWithReconnect = async function ({
   })
 }
 
+const createUnaccentExtension = async (adapter: PostgresAdapter, payload: Payload) => {
+  try {
+    await adapter.drizzle.execute(sql`CREATE EXTENSION IF NOT EXISTS unaccent`)
+  } catch (err) {
+    payload.logger.warn(
+      `Could not create the Postgres extension needed by \`unaccent: true\`: ${err.message}. Queries using \`like\` or \`contains\` on text fields will fail until you run: CREATE EXTENSION IF NOT EXISTS unaccent;`,
+    )
+  }
+}
+
 export const connect: Connect = async function connect(this: PostgresAdapter, payload) {
   this.schema = {
     pgSchema: this.pgSchema,
@@ -74,6 +84,10 @@ export const connect: Connect = async function connect(this: PostgresAdapter, pa
   } catch (err) {
     payload.logger.error(`Error: cannot connect to Postgres. Details: ${err.message}`, err)
     process.exit(1)
+  }
+
+  if (this.unaccent) {
+    await createUnaccentExtension(this, payload)
   }
 
   // Only push schema if not in production

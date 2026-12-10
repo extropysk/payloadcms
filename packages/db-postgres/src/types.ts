@@ -34,7 +34,7 @@ export type Args = {
   schemaName?: string
   /**
    * Ignore accents when querying `text` and `textarea` fields with `like` or `contains`.
-   * Requires the `unaccent` Postgres extension.
+   * Creates the `unaccent` Postgres extension on startup if it is missing.
    * @default false
    */
   unaccent?: boolean
