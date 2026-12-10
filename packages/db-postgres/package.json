@@ -1,6 +1,6 @@
 {
   "name": "@extropysk/payload-db-postgres",
-  "version": "2.33.0",
+  "version": "2.33.1",
   "description": "Community-maintained fork of the Payload 2.x Postgres database adapter",
   "repository": {
     "type": "git",
