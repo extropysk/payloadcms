@@ -4,7 +4,7 @@
 >
 > ```json
 > "dependencies": {
->   "@payloadcms/db-postgres": "npm:@extropysk/payload-db-postgres@^2.33.0"
+>   "@payloadcms/db-postgres": "npm:@extropysk/payload-db-postgres@^2.33.1"
 > }
 > ```
 >
